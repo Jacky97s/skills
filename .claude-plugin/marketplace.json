@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "jacky97s-skills",
+  "owner": {
+    "name": "Jacky97s",
+    "url": "https://github.com/Jacky97s"
+  },
+  "metadata": {
+    "description": "Jacky97s's agent skills for engineering and QA workflows.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-code-review-instruction-generator",
+      "description": "Mine git fix/hotfix/revert history into an evidence-backed REVIEW.md of AI code review guidelines (Claude Code, Codex, Cursor, Copilot, GitLab Duo).",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "category": "code-review",
+      "keywords": ["code-review", "review-md", "git-history", "bug-fix", "guidelines"],
+      "skills": [
+        "./skills/ai-code-review-instruction-generator"
+      ]
+    }
+  ]
+}

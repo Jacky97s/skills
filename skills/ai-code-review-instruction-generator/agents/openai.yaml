@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI Code Review Instruction Generator"
+  short_description: "Turn git fix history into evidence-backed REVIEW.md guidelines"

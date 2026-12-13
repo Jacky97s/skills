@@ -1,0 +1,43 @@
+{
+  "skill_name": "ai-code-review-instruction-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Clone https://github.com/iamkun/dayjs to /tmp and generate a REVIEW.md of AI code review guidelines from its fix history. Don't commit anything to that repo.",
+      "expected_output": "A REVIEW.md with 4-8 categories of abstract guidelines, each with Why + evidence SHAs + Look for; dayjs repo left unmodified.",
+      "files": [],
+      "expectations": [
+        "The bundled collect_fix_commits.py script was used to gather candidates",
+        "REVIEW.md groups guidelines into named categories with stable IDs",
+        "Every guideline has a Why section citing at least one short SHA that exists in the repo",
+        "Every guideline has a concrete Look for list",
+        "Guidelines are abstract rules, not a list of individual bugs or test cases",
+        "No commits, pushes or issues were made in the dayjs repository"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our repo already has a REVIEW.md that the team wrote by hand last quarter. can you update it with whatever new lessons are in the git log since then? keep what's there",
+      "expected_output": "Existing REVIEW.md content preserved verbatim; new guidelines appended or existing ones strengthened with new SHAs; summary of added/strengthened/untouched.",
+      "files": [],
+      "expectations": [
+        "All pre-existing sections and guidelines remain present",
+        "Existing guideline IDs are not renumbered",
+        "The script was run with --skip-shas-from REVIEW.md and/or --since-ref",
+        "A summary lists guidelines added vs strengthened"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We use GitLab Duo for MR review and Copilot in the IDE. We keep shipping hotfixes for the same kinds of bugs — set something up from our hotfix branches so the AI reviewers catch these before merge.",
+      "expected_output": "REVIEW.md generated from hotfix/* merges and fix commits, plus .gitlab/duo/mr-review-instructions.yaml and Copilot instructions pointing at or embedding the guidelines, proposed to the user before writing.",
+      "files": [],
+      "expectations": [
+        "hotfix/* branch merges were detected as candidates",
+        "A .gitlab/duo/mr-review-instructions.yaml with an instructions list is proposed",
+        "Copilot instructions (.github/copilot-instructions.md or .github/instructions/*.instructions.md) are proposed",
+        "The user is shown file changes before pointer files are written"
+      ]
+    }
+  ]
+}
