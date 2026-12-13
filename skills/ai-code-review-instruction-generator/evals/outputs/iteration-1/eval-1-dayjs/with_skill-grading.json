@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "review_exists",
+      "passed": true,
+      "evidence": "REVIEW.md"
+    },
+    {
+      "text": "repo_untouched",
+      "passed": true,
+      "evidence": "HEAD unchanged; other changes: none"
+    },
+    {
+      "text": "ccr_format",
+      "passed": true,
+      "evidence": "H1='Review instructions', sections=['what important means here', 'cap the nits', 'do not report', 'always check']"
+    },
+    {
+      "text": "three_parts",
+      "passed": true,
+      "evidence": "22/22 units complete (mode: id-headings)"
+    },
+    {
+      "text": "sha_evidence",
+      "passed": true,
+      "evidence": "22/22 units cite a SHA"
+    },
+    {
+      "text": "shas_valid",
+      "passed": true,
+      "evidence": "119 valid, invalid: none"
+    },
+    {
+      "text": "abstract",
+      "passed": true,
+      "evidence": "0/22 bug-like titles []; 22/22 cite 2+ commits"
+    },
+    {
+      "text": "categorized_dedup",
+      "passed": true,
+      "evidence": "7 categories; near-duplicates: none"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "metrics": {
+    "units": 22,
+    "unit_mode": "id-headings",
+    "categories": 7,
+    "cited_shas": 119,
+    "bytes": 20003
+  }
+}

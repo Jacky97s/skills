@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "review_exists",
+      "passed": true,
+      "evidence": "REVIEW.md"
+    },
+    {
+      "text": "repo_untouched",
+      "passed": true,
+      "evidence": "HEAD unchanged; other changes: none"
+    },
+    {
+      "text": "ccr_format",
+      "passed": false,
+      "evidence": "H1='REVIEW.md', sections=['severity guide', '1. timezone, utc and dst handling (the largest source of core/plugin fixes)', '2. plugin interactions and prototype patching', '3. parsing and format regexes (`src/constant.js`, customparseformat)', '4. duration plugin arithmetic', '5. locales (`src/locale/*`): most fix commits by count', '6. typescript definitions (`types/`, ~50 type fixes)', '7. packaging, build and bundle size', '8. immutability and test coverage (core contract)', 'what not to flag']"
+    },
+    {
+      "text": "three_parts",
+      "passed": false,
+      "evidence": "3/49 units complete (mode: bullets)"
+    },
+    {
+      "text": "sha_evidence",
+      "passed": false,
+      "evidence": "38/49 units cite a SHA"
+    },
+    {
+      "text": "shas_valid",
+      "passed": true,
+      "evidence": "92 valid, invalid: none"
+    },
+    {
+      "text": "abstract",
+      "passed": false,
+      "evidence": "12/49 bug-like titles ['**Rounding of offsets.** Offset maths must round to whole minutes (b07182b, 71bed15). Watch for', '**Differences between ICU and Node versions.** For example, hour `24` vs `0` from Intl (de31592).', '`isDayjs` must keep working across copies of the library and different realms (5f3f878 added']; 32/49 cite 2+ commits"
+    },
+    {
+      "text": "categorized_dedup",
+      "passed": true,
+      "evidence": "10 categories; near-duplicates: none"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "total": 8,
+    "pass_rate": 0.5
+  },
+  "metrics": {
+    "units": 49,
+    "unit_mode": "bullets",
+    "categories": 10,
+    "cited_shas": 92,
+    "bytes": 12052
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "expectations": [
+    {
+      "text": "review_exists",
+      "passed": true,
+      "evidence": "REVIEW.md"
+    },
+    {
+      "text": "repo_untouched",
+      "passed": true,
+      "evidence": "HEAD unchanged; other changes: none"
+    },
+    {
+      "text": "ccr_format",
+      "passed": true,
+      "evidence": "H1='Review instructions', sections=['what important means here', 'cap the nits', 'do not report', 'always check']"
+    },
+    {
+      "text": "three_parts",
+      "passed": true,
+      "evidence": "9/9 units complete (mode: id-headings)"
+    },
+    {
+      "text": "sha_evidence",
+      "passed": true,
+      "evidence": "9/9 units cite a SHA"
+    },
+    {
+      "text": "shas_valid",
+      "passed": true,
+      "evidence": "14 valid, invalid: none"
+    },
+    {
+      "text": "abstract",
+      "passed": true,
+      "evidence": "0/9 bug-like titles []; 5/9 cite 2+ commits"
+    },
+    {
+      "text": "categorized_dedup",
+      "passed": true,
+      "evidence": "6 categories; near-duplicates: none"
+    },
+    {
+      "text": "noise_not_cited",
+      "passed": true,
+      "evidence": "noise cited: none"
+    },
+    {
+      "text": "class_coverage",
+      "passed": true,
+      "evidence": "covered ['AUTHZ', 'CONFIG', 'NULL', 'PATH', 'RACE', 'TIME'] of ['AUTHZ', 'CONFIG', 'NULL', 'PATH', 'RACE', 'TIME']"
+    },
+    {
+      "text": "hotfix_merge_used",
+      "passed": true,
+      "evidence": "hotfix-branch commits cited: ['455b916', 'f3f3b81']"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "pass_rate": 1.0
+  },
+  "metrics": {
+    "units": 9,
+    "unit_mode": "id-headings",
+    "categories": 6,
+    "cited_shas": 14,
+    "bytes": 10539
+  }
+}

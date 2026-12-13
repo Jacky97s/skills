@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "eval": "eval-1-dayjs",
+      "configuration": "with_skill",
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0,
+      "units": 22,
+      "unit_mode": "id-headings",
+      "categories": 7,
+      "cited_shas": 119,
+      "bytes": 20003,
+      "total_tokens": 96473,
+      "duration_ms": 227926,
+      "total_duration_seconds": 227.9,
+      "failed": []
+    },
+    {
+      "eval": "eval-1-dayjs",
+      "configuration": "without_skill",
+      "passed": 4,
+      "total": 8,
+      "pass_rate": 0.5,
+      "units": 49,
+      "unit_mode": "bullets",
+      "categories": 10,
+      "cited_shas": 92,
+      "bytes": 12052,
+      "total_tokens": 71681,
+      "duration_ms": 132896,
+      "total_duration_seconds": 132.9,
+      "failed": [
+        "ccr_format",
+        "three_parts",
+        "sha_evidence",
+        "abstract"
+      ]
+    },
+    {
+      "eval": "eval-2-tinyshop",
+      "configuration": "with_skill",
+      "passed": 11,
+      "total": 11,
+      "pass_rate": 1.0,
+      "units": 9,
+      "unit_mode": "id-headings",
+      "categories": 6,
+      "cited_shas": 14,
+      "bytes": 10539,
+      "total_tokens": 42407,
+      "duration_ms": 90507,
+      "total_duration_seconds": 90.5,
+      "failed": []
+    },
+    {
+      "eval": "eval-2-tinyshop",
+      "configuration": "without_skill",
+      "passed": 7,
+      "total": 11,
+      "pass_rate": 0.636,
+      "units": 6,
+      "unit_mode": "leaf-headings",
+      "categories": 1,
+      "cited_shas": 16,
+      "bytes": 5522,
+      "total_tokens": 33880,
+      "duration_ms": 61370,
+      "total_duration_seconds": 61.4,
+      "failed": [
+        "ccr_format",
+        "three_parts",
+        "categorized_dedup",
+        "noise_not_cited"
+      ]
+    },
+    {
+      "eval": "eval-3-merge-existing",
+      "configuration": "with_skill",
+      "passed": 12,
+      "total": 12,
+      "pass_rate": 1.0,
+      "units": 8,
+      "unit_mode": "id-headings",
+      "categories": 6,
+      "cited_shas": 18,
+      "bytes": 6983,
+      "total_tokens": 42233,
+      "duration_ms": 86914,
+      "total_duration_seconds": 86.9,
+      "failed": []
+    },
+    {
+      "eval": "eval-3-merge-existing",
+      "configuration": "without_skill",
+      "passed": 9,
+      "total": 12,
+      "pass_rate": 0.75,
+      "units": 6,
+      "unit_mode": "leaf-headings",
+      "categories": 1,
+      "cited_shas": 16,
+      "bytes": 3875,
+      "total_tokens": 29914,
+      "duration_ms": 45356,
+      "total_duration_seconds": 45.4,
+      "failed": [
+        "three_parts",
+        "categorized_dedup",
+        "noise_not_cited"
+      ]
+    }
+  ]
+}

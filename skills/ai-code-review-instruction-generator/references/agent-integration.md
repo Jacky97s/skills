@@ -126,4 +126,4 @@ The skill lives at `skills/ai-code-review-instruction-generator/` in the `Jacky9
 | Claude Code (manual) | Copy the folder to `~/.claude/skills/` (personal) or `.claude/skills/` (project) |
 | Codex | Copy the folder to `~/.agents/skills/` (user) or `<repo>/.agents/skills/` (project) |
 | Cursor / Copilot / Gemini / others with Agent Skills support | Use the `npx skills` command, or copy the folder to that agent's skills directory |
-| Agents without skill support (incl. GitLab Duo) | Run the workflow from a skill-capable agent to produce REVIEW.md, then wire REVIEW.md in as above. Anyone can run the script directly: `python scripts/collect_fix_commits.py --help` |
+| Agents without skill support (incl. GitLab Duo) | Run the workflow from a skill-capable agent to produce REVIEW.md, then wire REVIEW.md in as above. The scripts also run stand-alone: `python scripts/fetch_commits.py --help`, `filter_fix_commits.py`, `validate_review.py` |

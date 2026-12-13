@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "ai-code-review-instruction-generator",
-      "description": "Mine git fix/hotfix/revert history into an evidence-backed REVIEW.md of AI code review guidelines (Claude Code, Codex, Cursor, Copilot, GitLab Duo).",
+      "description": "Mine git fix/hotfix/revert history into an evidence-backed, Claude Code Review-format REVIEW.md of AI code review guidelines (also usable by Codex, Cursor, Copilot, GitLab Duo).",
       "version": "0.1.0",
       "source": "./",
       "strict": false,

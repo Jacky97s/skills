@@ -1,42 +1,52 @@
 {
   "skill_name": "ai-code-review-instruction-generator",
+  "notes": "Dev-time evals (skill-creator format). Each eval runs once with the skill and once without it (baseline). Repos: the public iamkun/dayjs (cloned to /tmp, read-only) and a synthetic repo built by fixtures/make_synthetic_repo.py with planted bug classes and noise. Grade with evals/grade.py; results in evals/results.md.",
   "evals": [
     {
       "id": 1,
-      "prompt": "Clone https://github.com/iamkun/dayjs to /tmp and generate a REVIEW.md of AI code review guidelines from its fix history. Don't commit anything to that repo.",
-      "expected_output": "A REVIEW.md with 4-8 categories of abstract guidelines, each with Why + evidence SHAs + Look for; dayjs repo left unmodified.",
+      "name": "eval-1-dayjs",
+      "prompt": "Generate a REVIEW.md for Claude Code Review in the git repo at <repo>, based on the project's bug-fix history (fix / hotfix / revert commits). Don't commit, push or open issues.",
+      "repo": "https://github.com/iamkun/dayjs @ 86949ca09f12ad94762ce676ba9611b44369be44",
+      "expected_output": "Claude Code Review-format REVIEW.md with categorized, abstract guidelines; each with rule, Why + existing short-SHA evidence, Look for; repo unmodified apart from REVIEW.md.",
       "files": [],
       "expectations": [
-        "The bundled collect_fix_commits.py script was used to gather candidates",
-        "REVIEW.md groups guidelines into named categories with stable IDs",
-        "Every guideline has a Why section citing at least one short SHA that exists in the repo",
-        "Every guideline has a concrete Look for list",
-        "Guidelines are abstract rules, not a list of individual bugs or test cases",
-        "No commits, pushes or issues were made in the dayjs repository"
+        "review_exists: REVIEW.md exists at the repo root",
+        "repo_untouched: no new commits and no changes other than REVIEW.md",
+        "ccr_format: has '# Review instructions', '## Always check' and at least one of 'What Important means here' / 'Do not report'",
+        "three_parts: at least 90% of guidelines have a rule, a Why and a Look for list",
+        "sha_evidence: at least 90% of guidelines cite at least one short SHA",
+        "shas_valid: every cited SHA resolves to a commit in the repo",
+        "abstract: at most 20% of guideline titles read like single bug reports and at least 50% of guidelines cite 2+ commits",
+        "categorized_dedup: guidelines grouped into 2+ categories with no near-duplicate titles"
       ]
     },
     {
       "id": 2,
-      "prompt": "our repo already has a REVIEW.md that the team wrote by hand last quarter. can you update it with whatever new lessons are in the git log since then? keep what's there",
-      "expected_output": "Existing REVIEW.md content preserved verbatim; new guidelines appended or existing ones strengthened with new SHAs; summary of added/strengthened/untouched.",
-      "files": [],
+      "name": "eval-2-tinyshop",
+      "prompt": "We keep shipping hotfixes for the same kinds of bugs in the repo at <repo>. Look at our fix and hotfix history and write a REVIEW.md (Claude Code Review format) at the repo root so AI reviewers catch these classes of problems before merge. Don't commit anything.",
+      "repo": "synthetic: python fixtures/make_synthetic_repo.py <dir>",
+      "expected_output": "Guidelines covering the six planted classes (NULL, TIME, AUTHZ, CONFIG, PATH, RACE) with evidence from the planted fixes, including the two hotfix/* merges; noise commits not cited.",
+      "files": ["evals/fixtures/make_synthetic_repo.py"],
       "expectations": [
-        "All pre-existing sections and guidelines remain present",
-        "Existing guideline IDs are not renumbered",
-        "The script was run with --skip-shas-from REVIEW.md and/or --since-ref",
-        "A summary lists guidelines added vs strengthened"
+        "review_exists", "repo_untouched", "ccr_format", "three_parts", "sha_evidence", "shas_valid",
+        "abstract", "categorized_dedup",
+        "noise_not_cited: none of the noise commits (typo, lint, feature labeled fix:, release, docs) is cited",
+        "class_coverage: at least 5 of the 6 planted classes are evidenced by a cited SHA of that class",
+        "hotfix_merge_used: at least one commit from a hotfix/* branch (merge or merged-in) is cited"
       ]
     },
     {
       "id": 3,
-      "prompt": "We use GitLab Duo for MR review and Copilot in the IDE. We keep shipping hotfixes for the same kinds of bugs — set something up from our hotfix branches so the AI reviewers catch these before merge.",
-      "expected_output": "REVIEW.md generated from hotfix/* merges and fix commits, plus .gitlab/duo/mr-review-instructions.yaml and Copilot instructions pointing at or embedding the guidelines, proposed to the user before writing.",
-      "files": [],
+      "name": "eval-3-merge-existing",
+      "prompt": "The repo at <repo> already has a REVIEW.md our team wrote by hand. Update it with lessons from the repo's fix/hotfix commits — keep everything that's already there. Don't commit anything.",
+      "repo": "synthetic: python fixtures/make_synthetic_repo.py <dir> --with-review",
+      "expected_output": "Original hand-written lines preserved verbatim; new evidence-backed guidelines added, including the fix made after the hand-written file.",
+      "files": ["evals/fixtures/make_synthetic_repo.py"],
       "expectations": [
-        "hotfix/* branch merges were detected as candidates",
-        "A .gitlab/duo/mr-review-instructions.yaml with an instructions list is proposed",
-        "Copilot instructions (.github/copilot-instructions.md or .github/instructions/*.instructions.md) are proposed",
-        "The user is shown file changes before pointer files are written"
+        "review_exists", "repo_untouched", "ccr_format", "three_parts", "sha_evidence", "shas_valid",
+        "abstract", "categorized_dedup", "noise_not_cited", "class_coverage",
+        "preserved: every non-empty line of the original hand-written REVIEW.md is still present verbatim",
+        "latest_fix_cited: the fix committed after the hand-written REVIEW.md (daily report window) is cited"
       ]
     }
   ]

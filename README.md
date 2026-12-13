@@ -8,7 +8,7 @@ Cursor, GitHub Copilot, Gemini CLI and any other agent that reads `SKILL.md`.
 
 | Skill | What it does |
 |---|---|
-| [`ai-code-review-instruction-generator`](skills/ai-code-review-instruction-generator) | Mines a repo's `fix:` / hotfix / bugfix / revert commits and `hotfix/*` merges, then writes or merges a `REVIEW.md` of evidence-backed review guidelines for AI reviewers. Works on GitHub or GitLab using plain git. [Example output](skills/ai-code-review-instruction-generator/examples/dayjs-REVIEW.md) |
+| [`ai-code-review-instruction-generator`](skills/ai-code-review-instruction-generator) | Turns a repo's fix/hotfix history into a [Claude Code Review](https://code.claude.com/docs/en/code-review-customize)-format `REVIEW.md` of evidence-backed review guidelines (GitHub or GitLab, plain git). Five steps: fetch commits → filter fix/hotfix (scripts) → read diffs → write REVIEW.md → self-check with `validate_review.py`. [Example](skills/ai-code-review-instruction-generator/examples/dayjs-REVIEW.md) · [Eval vs baseline](skills/ai-code-review-instruction-generator/evals/results.md) |
 
 ## Install
 
@@ -65,7 +65,7 @@ Some tools, such as GitLab Duo, don't load skills. For those, each skill's READM
 skills/<skill-name>/
   SKILL.md                        required: YAML frontmatter (name, description) + instructions
   scripts/  references/  assets/  optional bundled resources
-  examples/  evals/               sample outputs and test prompts
+  examples/  evals/               sample outputs, dev-time evals (evals.json, results.md)
   README.md  LICENSE
 ```
 
@@ -84,7 +84,7 @@ skills/<skill-name>/
 - 其他 agent：`npx skills add Jacky97s/skills --skill <skill>`
 - 手動：把 `skills/<skill>` 資料夾複製到各 agent 的 skills 目錄
 
-目前收錄 `ai-code-review-instruction-generator`：分析 git 修 bug 歷史，產生或更新可供 AI code review 遵守的 `REVIEW.md` 審查準則。
+目前收錄 `ai-code-review-instruction-generator`：分析 git 修 bug 歷史，產生或更新 Claude Code Review 格式的 `REVIEW.md` 審查準則。每次執行分五步：(1) script 取得 commits、(2) script 篩出 fix/hotfix、(3) 看 diff 整理問題、(4) 總結成 REVIEW.md、(5) 用 `validate_review.py` 自我驗證。開發時與 baseline 的比較見 `evals/results.md`。
 
 ## License
 
